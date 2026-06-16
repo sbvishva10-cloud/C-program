@@ -1,0 +1,254 @@
+#include <stdio.h>
+enum weekdays { SUN = 1, MON, TUE, WED, THU, FRI, SAT};
+int main()
+{
+    enum weekdays W;
+    W = WED;
+    printf("The value of WED is: %d\n", W);
+    return 0;
+}
+
+#include <stdio.h>
+enum Colors { RED, GREEN, BLUE };
+int main()
+{
+    printf("RED = %d\n", RED);
+    printf("GREEN = %d\n", GREEN);
+    printf("BLUE = %d\n", BLUE);
+    return 0;
+}
+
+#include <stdio.h>
+enum Colors
+{
+	RED,
+	GREEN,
+	BLUE
+
+};
+int main()
+{
+	int choice;
+	printf("Enter a number (0-2): ");
+	scanf("%d", &choice);
+	switch(choice)
+	{
+	case RED:
+		printf("Selected Color: RED\n");
+		break;
+	case GREEN:
+		printf("Selected Color: GREEN\n");
+		break;
+	case BLUE:
+		printf("Selected Color: BLUE\n");
+		break;
+	default:
+		printf("Invalid choice!\n");
+	}
+	return 0;
+}
+
+#include <stdio.h>
+enum Months 
+{ 
+    JAN = 1, 
+    FEB, 
+    MAR, 
+    APR, 
+    MAY, 
+    JUN, 
+    JUL, 
+    AUG, 
+    SEP, 
+    OCT, 
+    NOV, 
+    DEC 
+};
+int main() 
+{
+    printf("The value of DEC is: %d\n", DEC);
+    return 0;
+}
+
+
+#include <stdio.h>
+enum Directions { NORTH = 1, SOUTH, EAST, WEST };
+int main() {
+    int choice;
+    printf("Select a direction (1-NORTH, 2-SOUTH, 3-EAST, 4-WEST): ");
+    scanf("%d", &choice);
+    switch(choice) 
+    {
+        case NORTH:
+            printf("Heading North: Towards the mountains.\n");
+            break;
+        case SOUTH:
+            printf("Heading South: Towards the beaches.\n");
+            break;
+        case EAST:
+            printf("Heading East: Watching the sunrise.\n");
+            break;
+        case WEST:
+            printf("Heading West: Watching the sunset.\n");
+            break;
+        default:
+            printf("Invalid direction chosen!\n");
+    }
+    return 0;
+}
+
+#include <stdio.h>
+enum Directions { NORTH = 1, SOUTH, EAST, WEST };
+int main() {
+    int choice;
+    printf("Select a direction (1-NORTH, 2-SOUTH, 3-EAST, 4-WEST): ");
+    scanf("%d", &choice);
+    switch(choice) 
+    {
+        case NORTH:
+            printf("Heading North: Towards the mountains.\n");
+            break;
+        case SOUTH:
+            printf("Heading South: Towards the beaches.\n");
+            break;
+        case EAST:
+            printf("Heading East: Watching the sunrise.\n");
+            break;
+        case WEST:
+            printf("Heading West: Watching the sunset.\n");
+            break;
+        default:
+            printf("Invalid direction chosen!\n");
+    }
+    return 0;
+}
+
+#include <stdio.h>
+typedef int integer;
+int main() 
+{
+    integer num1 = 15;
+    integer num2 = 30;
+    printf("num1 = %d, num2 = %d\n", num1, num2);
+    return 0;
+
+}
+
+#include <stdio.h>
+typedef float real;
+int main() 
+{
+    real num1 = 12.5;
+    real num2 = 14.5;
+    real average;
+    average = (num1 + num2) / 2.0;
+    printf("The average is: %.2f\n", average);
+    return 0;
+}
+
+#include <stdio.h>
+typedef struct 
+{
+    int rollNo;
+    char name[50];
+    float marks;
+} Student;
+int main() 
+{
+    Student s1 = {30, "Vishvanth", 94.5};
+    printf("--- Student Details ---\n");
+    printf("Roll No: %d\n", s1.rollNo);
+    printf("Name: %s\n", s1.name);
+    printf("Marks: %.2f\n", s1.marks);
+    return 0;
+}
+
+#include <stdio.h>
+typedef struct 
+{
+    int empID;
+    char name[50];
+    float salary;
+} e1;
+int main() 
+{
+    e1 emp = {2008, "Vishvanth", 75000.50};
+    printf("--- Employee Details ---\n");
+    printf("ID: %d\n", emp.empID);
+    printf("Name: %s\n", emp.name);
+    printf("Salary: $%.2f\n", emp.salary);
+}
+
+#include <stdio.h>
+typedef int IntArray[5];
+int main() 
+{
+    IntArray arr;
+    printf("Enter 5 integers: \n");
+    for(int i=0;i<5;i++) 
+    {
+        printf("Element %d: ",i+1);
+        scanf("%d", &arr[i]);
+    }
+    printf("\nThe elements in the array are: \n");
+    for(int i=0;i<5;i++) 
+    {
+        printf("%d ", arr[i]);
+    }
+    printf("\n");
+    return 0;
+}
+
+#include <stdio.h>
+#define Square(x) ((x) * (x))
+int main() 
+{
+    int num = 7;
+    printf("Square of %d is: %d\n", num, Square(num));
+    return 0;
+}
+
+#include <stdio.h>
+#define MAX(a,b)((a)>(b)?(a):(b))
+int main() 
+{
+    int x = 25, y = 42;
+    printf("The maximum of %d and %d is: %d\n", x, y, MAX(x, y));
+    return 0;
+}
+
+#include <stdio.h>
+#define Min(a,b)((a)<(b)?(a):(b))
+int main() 
+{
+    int x = 25, y = 42;
+    printf("The maximum of %d and %d is: %d\n", x, y, Min(x, y));
+    return 0;
+}
+
+#include <stdio.h>
+#define CELSIUS_TO_FAHRENHEIT(c)(((c)*9.0/5.0)+32.0)
+int main() 
+{
+    float celsius = 37.0;
+    printf("%.1f C is equal to %.1f F\n", celsius, CELSIUS_TO_FAHRENHEIT(celsius));
+    return 0;
+}
+
+#include <stdio.h>
+#define IS_EVEN(n)((n)%2==0)
+int main() 
+{
+    int num;
+    printf("Enter an integer: ");
+    scanf("%d", &num);
+    if (IS_EVEN(num)) 
+    {
+        printf("%d is Even\n", num);
+    } 
+	else 
+    {
+        printf("%d is Odd\n", num);
+    }
+    return 0;
+}
