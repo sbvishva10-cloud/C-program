@@ -1,0 +1,391 @@
+1.DIFFERENCE B/W PASSING ARRAY TO FUNCTION AND PASSING POINTER TO FUNCTION:
+
+    WHEN PASSING ARRAY TO FUNCTION, FUNCTION GETS THE ADDRESS OF THE FIRST ELEMENT
+    SO ANY CHANGE INSIDE THE FUNCTION AFFECTS THE ARRAY.POINTERS WORK SIMILARLY BUT 
+    IT  CAN POINT TO ONE VARIABLE, AN ARRAY ETC..
+
+2.Difference b/w char *s="hello" and char s[]="hello".
+
+     char *s="hello"  s points a string literal, so changing text can cause  problems.
+      char s[]="hello"  means s is an array that stores its own copy of the text, so it is safe.
+
+3.Give one example of dangling and wild pointers
+
+DANGLING POINTER:
+      int *p = malloc(sizeof(int));
+      free(p); 
+WILD POINTER:
+      int *p;   
+4.PURPOSE OF REALLOC.
+
+    realloc() is used to change the size of already allocated dynamic memory.
+It can make the memory block bigger or smaller while keeping the old data as much as possible.
+
+5.Difference b/w fgets() and fscanf() when reading string from file:
+
+    fgets() reads the full line, including spaces.
+    fscanf() usually reads only one word and stops at space.
+
+6.CODE DEBUGGING
+
+    int a = 100;
+    int *p = &a;
+
+\\CODING 
+
+1.FUNCTION TO DISPLAY SECOND LARGEST INTEGER IN AN ARRAY
+
+#include <stdio.h>
+void secondLargest(int arr[], int n) {
+    int largest = arr[0];
+    int secondLargest = arr[0];
+    int i;
+for (i = 1; i < n; i++) {
+        if (arr[i] > largest) {
+            secondLargest = largest;
+            largest = arr[i];
+        } else if (arr[i] > secondLargest && arr[i] != largest) {
+            secondLargest = arr[i];
+        }
+    }
+ if (largest == secondLargest)
+        printf("NOT FOUND \n");
+    else
+        printf("Second largest element = %d\n", secondLargest);
+}
+
+int main() {
+    int arr[100], n, i;
+
+    printf("Enter the number of elements: ");
+    scanf("%d", &n);
+
+    printf("Enter %d integers:\n", n);
+    for (i = 0; i < n; i++) {
+        scanf("%d", &arr[i]);
+    }
+
+    secondLargest(arr, n);
+    return 0;
+}
+
+2. TO REVERSE A STRING USING FUNCTIONS
+
+
+ #include <stdio.h>
+void reverse(char str[]) {
+    int length = 0;
+    while (str[length] != '\0') {
+        length++;
+    }
+    for (int i = length - 1; i >= 0; i--) {
+        printf("%c", str[i]);
+    }
+    printf("\n");
+}
+int main() {
+    char str[100];
+    printf("Enter a string: ");
+    scanf("%s", str);
+    reverse(str);
+    return 0;
+}
+}
+
+3. Dynamicaly allocate memory for n integwrs to store value and
+display them in reverse order and releases the allocated memory.
+
+#include <stdio.h>
+#include <stdlib.h>
+int main(void) {
+    int n, i;
+    int *arr;
+    if (scanf("%d", &n) != 1 || n <= 0) return 1;
+    arr = malloc(n * sizeof *arr);
+    if (arr == NULL) return 1;
+    for (i = 0; i < n; ++i) {
+        if (scanf("%d", &arr[i]) != 1) {
+            free(arr);
+            return 1;
+        }
+    }
+    for (i = n - 1; i >= 0; --i) printf("%d ", arr[i]);
+    printf("\n");
+    free(arr);
+    return 0;
+}
+
+4. TO COPY CONTENTS TO ANOTHER FILE
+#include <stdio.h>
+
+int main() {
+    FILE *p = fopen("file1.txt", "w");
+    if (fp == NULL) {
+        printf("File cannot be opened");
+        return 1;
+    }
+    fprintf(p, "HELLO WORLD");
+    fclose(fp);
+    printf(" success");
+    return 0;
+}
+
+
+5.EMPLOYEE DATABASE
+
+#include <stdio.h>
+
+struct Employee {
+    int id;
+    char name[20];
+    float salary;
+};
+
+int main() {
+    struct Employee e;
+    FILE *p;
+    int i, n;
+    fp = fopen("employee.txt", "w");
+    printf("Enter number of employees: ");
+    scanf("%d", &n);
+    for(i = 0; i < n; i++) {
+        printf("Enter ID Name Salary: ");
+        scanf("%d %s %f", &e.id, e.name, &e.salary);
+        fprintf(p, "%d %s %.2f\n", e.id, e.name, e.salary);
+    }
+    fclose(fp);
+    fp = fopen("employee.txt", "r");
+    printf("Employee Records:\n");
+    while(fscanf(fp, "%d %s %f", &e.id, e.name, &e.salary) != EOF) {
+        printf("%d %s %f  \n", e.id, e.name, e.salary);
+    }
+    fclose(p);
+    return 0;
+}
+
+6. TO READ A LOG FILE COUNT LINES AND WORDS
+
+    #include <stdio.h>
+#include <string.h>
+
+int main() {
+    FILE *p;
+    char line[200];
+    int lines = 0;
+    int words = 0;
+    char name[100];
+    printf("Enter file name: ");
+    scanf("%s", name);
+    fp = fopen(name, "r");
+    if (p == NULL) {
+        printf("File not found.\n");
+        return 1;
+    }
+    while (fgets(line, sizeof(line), p) != NULL) {
+        lines++;
+        if (strlen(line) > 1) {
+            words++;
+        }
+    }
+    fclose(p);
+    printf("Lines = %d\n", lines);
+    printf("Words = %d\n", words);
+    return 0;
+}
+
+\\ENUMERATION FOR DAYS AND DISPLAYING VALUE OF WED
+#include <stdio.h>
+enum day {
+    MON,
+    TUE,
+    WED,
+    THU,
+    FRI,
+    SAT,
+    SUN
+};
+
+int main() {
+    enum day S = WED;
+    printf("The value of WED is: %d\n", S);
+    return 0;
+}
+
+\\ENUMERATION FOR COLORS AND DISPLAYING INTEGER VALUES
+#include <stdio.h>
+enum Colors {
+    R,
+    G,
+    B,
+};
+int main() {
+    printf("RED: %d\n", R);
+    printf("BLUE: %d\n", B);
+    printf("GREEN: %d\n", G);
+    return 0;
+}
+
+\\ENUMERATION FOR COLORS ACCEPT VALUE FROM USER AND DISPLAYING CORRESPONDING COLOR
+#include <stdio.h>
+enum Colors {
+    R,
+    B,
+    G
+};
+
+int main() {
+    int i;
+    printf("Enter a number (0 for RED, 1 for BLUE, 2 for GREEN): ");
+    scanf("%d", &i);
+  switch (i) {
+        case R:
+            printf("You chose RED\n");
+            break;
+        case B:
+            printf("You chose BLUE\n");
+            break;
+        case G:
+            printf("You chose GREEN\n");
+            break;
+        default:
+            printf("Invalid");
+            break;
+    }
+
+    return 0;
+}
+
+\\ENUMERATION FOR MONTHS AND DISPLAYING THE VALUE OF DECEMBER
+#include <stdio.h>
+enum Months {
+    JAN = 1,
+    FEB,
+    MAR,
+    APR,
+    MAY,
+    JUN,
+    JUL,
+    AUG,
+    SEP,
+    OCT,
+    NOV,
+    DEC
+};
+
+int main() {
+    printf("The value of DEC is: %d\n", DEC);
+
+    return 0;
+}
+
+\\ENUMERATION FOR DIRECTIONS  AND DISPLAY MESSAGE BASED ON USER CHOICE
+#include <stdio.h>
+enum Directions {
+    NORTH = 1,
+    EAST,
+    SOUTH,
+    WEST
+};
+
+int main() {
+    int c;
+    printf("Enter 1-4: ");
+    scanf("%d", &c);
+	switch (c) {
+        case NORTH:
+            printf("NORTH %d\n", NORTH);
+            break;
+        case EAST:
+            printf("EAST %d\n", EAST);
+            break;
+        case SOUTH:
+            printf("SOUTH %d\n", SOUTH);
+            break;
+        case WEST:
+            printf("WEST %d\n", WEST);
+            break;
+        default:
+            printf("Invalid\n");
+            break;
+    }
+
+    return 0;
+}
+
+\\SQUARE OF A NUMBER
+#include <stdio.h>
+#define square(x) ((x) * (x))
+int main() 
+{
+    int y;
+    int z;
+    printf("ENTER A NUMBER:  ");
+    scanf("%d", &z);
+    y = square(z);
+    printf("The square is: %d\n", y); 
+    return 0;
+}
+
+\\DISPLAYING GREATERNUMBER
+#include <stdio.h>
+#define N1 10
+#define N2 12
+int main() {
+#if N1 > N2
+    printf("The greatest number is: %d\n", N1);
+#else
+    printf("The greatest number is: %d\n", N2);
+#endif
+
+\\DISPLAYING LOWER NUMBER
+#include <stdio.h>
+#define N1 10
+#define N2 12
+int main() {
+    
+#if N1 > N2
+    printf("The lowest number is: %d\n", N2);
+#else
+    printf("The lowest number is: %d\n", N1);
+#endif
+
+    return 0;
+}
+
+    return 0;
+}
+
+\\DISPLAYING WHETHER THE NUMBER IS EVEN OR ODD
+
+#include <stdio.h>
+#define check(n) ((n) % 2 == 0)
+int main() {
+    int i;
+
+    printf("Enter a number: \n");
+    scanf("%d", &i);
+    if (check(i)) {
+        printf("Even number \n");
+    } else {
+        printf("Odd number \n");
+    }
+
+    return 0;
+}
+
+\\CELCIUS TO FARENHEIT CONVERSION
+
+
+#include <stdio.h>
+#define convert(c) ((c)*9/5+32)
+int main() {
+    int e;
+    int f;
+
+    printf("Enter temperature in celcius: \n");
+    scanf("%d", &e);
+    printf("Celcius: %d  \n",e);
+    f=convert(e);
+    printf("Farenheit: %d   \n",f);
+    return 0;
+}
